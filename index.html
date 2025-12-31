@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOHAN INDUSTRIES PAYMENTS - The Future of Payments</title>
+    <meta name="description" content="SOHAN INDUSTRIES PAYMENTS provides fast, secure, and global payment solutions.">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563EB',
+                            purple: '#7C3AED',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :focus-visible {
+            outline: 2px solid #2563EB;
+            outline-offset: 2px;
+        }
+        /* Hide scrollbar for clean dashboard look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- ========================= VIEW: LANDING PAGE ========================= -->
+    <div id="landing-view" class="flex flex-col min-h-screen">
+        <!-- HEADER -->
+        <header class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" id="header">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="#" class="flex items-center gap-2 group focus:outline-none" aria-label="Home">
+                            <svg class="h-8 w-8 text-blue-600 group-hover:text-blue-700 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="font-bold text-lg md:text-xl tracking-tight text-gray-900 group-hover:text-blue-600 transition-colors uppercase">SOHAN INDUSTRIES PAYMENTS</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Desktop Nav -->
+                    <nav class="hidden md:flex space-x-8 items-center">
+                        <button class="text-gray-600 hover:text-blue-600 font-medium transition-colors js-learn-more-trigger">About</button>
+                        <a href="#features" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Features</a>
+                        <a href="#pricing" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Pricing</a>
+                        <button class="text-gray-600 hover:text-blue-600 font-medium transition-colors js-contact-trigger">Contact</button>
+                        <button class="text-gray-600 hover:text-blue-600 font-medium transition-colors js-signin-trigger">Sign In</button>
+                        <button class="js-register-trigger px-5 py-2.5 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all shadow-md">Get Started</button>
+                    </nav>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="flex md:hidden items-center">
+                        <button id="mobile-menu-btn" type="button" class="text-gray-600 hover:text-blue-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-600 p-2 rounded-md" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open main menu">
+                            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="menu-icon">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                            <svg class="h-7 w-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="close-icon">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 top-20">
+                <div class="px-4 pt-2 pb-6 space-y-1">
+                    <button class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors js-learn-more-trigger">About</button>
+                    <a href="#features" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Features</a>
+                    <a href="#pricing" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors">Pricing</a>
+                    <button class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors js-contact-trigger">Contact</button>
+                    <button class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50 transition-colors js-signin-trigger">Sign In</button>
+                    <div class="mt-4 px-3">
+                        <button class="js-register-trigger block w-full text-center px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all shadow-md">Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow">
+            <!-- HERO -->
+            <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-blue-600 to-purple-700 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div class="text-center lg:text-left space-y-8">
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+                                The Future of <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-purple-200">Global Payments</span> is Here.
+                            </h1>
+                            <p class="text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto lg:mx-0 font-light">
+                                Send money, manage expenses, and automate your financial workflows with the speed and security your business deserves.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <button class="js-register-trigger px-8 py-4 rounded-full bg-white text-blue-700 font-bold text-lg hover:bg-gray-50 shadow-xl">Start Free Trial</button>
+                                <button class="js-contact-trigger px-8 py-4 rounded-full border-2 border-white/30 text-white font-semibold text-lg hover:bg-white/10">Contact Sales</button>
+                            </div>
+                        </div>
+                        <div class="relative hidden lg:block">
+                            <!-- Dashboard Illustration -->
+                            <div class="relative bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-6 shadow-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                               <svg class="w-full h-auto drop-shadow-xl" viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="20" y="20" width="460" height="310" rx="16" fill="white" />
+                                    <rect x="20" y="20" width="460" height="60" rx="16" fill="#F3F4F6" />
+                                    <rect x="20" y="70" width="460" height="10" fill="#F3F4F6" />
+                                    <circle cx="60" cy="50" r="6" fill="#EF4444" opacity="0.6"/>
+                                    <circle cx="80" cy="50" r="6" fill="#F59E0B" opacity="0.6"/>
+                                    <circle cx="100" cy="50" r="6" fill="#10B981" opacity="0.6"/>
+                                    <rect x="60" y="110" width="120" height="20" rx="4" fill="#E5E7EB"/>
+                                    <rect x="60" y="150" width="380" height="60" rx="8" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="2"/>
+                                    <rect x="60" y="230" width="380" height="60" rx="8" fill="white" stroke="#F3F4F6" stroke-width="2"/>
+                                    <g filter="url(#shadow)">
+                                        <rect x="280" y="180" width="200" height="120" rx="12" fill="url(#cardGradient)"/>
+                                        <rect x="300" y="210" width="40" height="25" rx="4" fill="white" fill-opacity="0.2"/>
+                                        <text id="card-holder-name-display" x="300" y="270" fill="white" font-family="monospace" font-size="14" font-weight="bold" letter-spacing="2" opacity="0.9">SOHAN MEMBER</text>
+                                        <circle cx="450" cy="270" r="15" fill="white" fill-opacity="0.2"/>
+                                    </g>
+                                    <defs>
+                                        <linearGradient id="cardGradient" x1="280" y1="180" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/>
+                                        </linearGradient>
+                                        <filter id="shadow" x="260" y="170" width="240" height="150" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                            <feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset dy="10"/><feGaussianBlur stdDeviation="10"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/><feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+                                        </filter>
+                                    </defs>
+                               </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Key Benefits -->
+            <section class="py-16 bg-gray-50 -mt-16 relative z-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl text-center">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Instant Transfers</h3>
+                            <p class="text-gray-500">Move money in real-time between accounts.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-xl text-center">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Bank-Grade Security</h3>
+                            <p class="text-gray-500">Protected by AES-256 encryption.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-2xl shadow-xl text-center">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">Global Reach</h3>
+                            <p class="text-gray-500">Over 150 currencies across 200+ countries.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Pricing Section (Simple Version) -->
+            <section id="pricing" class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold mb-12">Simple Pricing</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="border p-8 rounded-xl shadow-sm"><h3 class="text-xl font-bold">Basic</h3><p class="text-3xl font-extrabold my-4">$0</p><button class="js-register-trigger w-full bg-blue-50 text-blue-700 py-2 rounded-lg font-bold">Get Basic</button></div>
+                        <div class="border-2 border-blue-600 p-8 rounded-xl shadow-lg relative"><span class="absolute top-0 right-0 bg-blue-600 text-white text-xs px-2 py-1 rounded-bl-lg">POPULAR</span><h3 class="text-xl font-bold">Pro</h3><p class="text-3xl font-extrabold my-4">$29</p><button class="js-register-trigger w-full bg-blue-600 text-white py-2 rounded-lg font-bold">Get Pro</button></div>
+                        <div class="border p-8 rounded-xl shadow-sm"><h3 class="text-xl font-bold">Enterprise</h3><p class="text-3xl font-extrabold my-4">$99</p><button class="js-contact-trigger w-full bg-gray-900 text-white py-2 rounded-lg font-bold">Contact</button></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="uppercase font-bold tracking-widest text-lg mb-4">Sohan Industries Payments</p>
+                <p class="text-gray-500 text-sm">&copy; 2024 Sohan Industries. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ========================= VIEW: DASHBOARD ========================= -->
+    <div id="dashboard-view" class="hidden min-h-screen bg-gray-50">
+        <!-- Dashboard Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-lg" id="user-avatar">U</div>
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase tracking-wide">Welcome back</p>
+                        <h2 class="font-bold text-gray-900 leading-none" id="dashboard-username">Valued Customer</h2>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-xs font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full border border-blue-200">SOHAN INDUSTRIES</span>
+                    <button onclick="logout()" class="text-sm text-gray-500 hover:text-red-600 font-medium">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10 fade-in">
+            
+            <!-- SECTION 1: SERVICES -->
+            <section>
+                <div class="flex justify-between items-end mb-6">
+                    <h3 class="text-2xl font-bold text-gray-900">Services</h3>
+                    <button class="text-sm text-blue-600 font-semibold hover:underline">View All</button>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                    <!-- Pay to Merchant (Primary) -->
+                    <button class="col-span-2 md:col-span-1 bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all text-left flex flex-col justify-between h-32">
+                        <svg class="w-8 h-8 text-blue-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                        <span class="font-bold">Pay to Merchant</span>
+                    </button>
+                    <!-- Standard Services -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center text-blue-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg></div>
+                        <span class="text-sm font-medium text-gray-700">Demat</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <div class="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center text-green-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                        <span class="text-sm font-medium text-gray-700">UPI</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <div class="w-10 h-10 bg-purple-50 rounded-full flex items-center justify-center text-purple-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg></div>
+                        <span class="text-sm font-medium text-gray-700">Bill Pay</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <div class="w-10 h-10 bg-yellow-50 rounded-full flex items-center justify-center text-yellow-600"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg></div>
+                        <span class="text-sm font-medium text-gray-700">Link Card</span>
+                    </div>
+                    <!-- Additional Services -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <span class="text-sm font-medium text-gray-700">Tax Services</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <span class="text-sm font-medium text-gray-700">GST Invoice</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <span class="text-sm font-medium text-gray-700">Apply Loan</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center gap-2 cursor-pointer border border-gray-100">
+                        <span class="text-sm font-medium text-gray-700">Update KYC</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: BILLS AND RECHARGES -->
+            <section>
+                <h3 class="text-2xl font-bold text-gray-900 mb-6">Bills & Recharges</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">🏛️</span><span class="text-xs font-semibold">Municipal</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">🏥</span><span class="text-xs font-semibold">Hospital</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">🚛</span><span class="text-xs font-semibold">Fleet Card</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">📈</span><span class="text-xs font-semibold">Mutual Fund</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">🔥</span><span class="text-xs font-semibold">LPG Gas</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">⚡</span><span class="text-xs font-semibold">EV Recharge</span></div>
+                    <div class="service-item bg-white p-4 rounded-xl shadow-sm hover:shadow-md cursor-pointer text-center border border-gray-100"><span class="block text-2xl mb-2">📡</span><span class="text-xs font-semibold">Broadband</span></div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: INTERNATIONAL PAYMENTS -->
+            <section class="bg-blue-900 rounded-3xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-20 -mr-16 -mt-16"></div>
+                <h3 class="text-2xl font-bold mb-2 relative z-10">International Payments</h3>
+                <p class="text-blue-200 text-sm mb-6 relative z-10">Secure global transfers with competitive exchange rates.</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 relative z-10">
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">🌍</span>
+                        <span class="text-xs font-semibold tracking-wide">Remittance</span>
+                    </button>
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">🎓</span>
+                        <span class="text-xs font-semibold tracking-wide">Education</span>
+                    </button>
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">⚕️</span>
+                        <span class="text-xs font-semibold tracking-wide">Medical</span>
+                    </button>
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">✈️</span>
+                        <span class="text-xs font-semibold tracking-wide">Travel</span>
+                    </button>
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">💼</span>
+                        <span class="text-xs font-semibold tracking-wide">Business</span>
+                    </button>
+                    <button class="js-int-trigger bg-white/10 hover:bg-white/20 backdrop-blur-sm p-4 rounded-xl text-center border border-white/10 transition-colors group">
+                        <span class="block text-2xl mb-2 group-hover:scale-110 transition-transform">🎁</span>
+                        <span class="text-xs font-semibold tracking-wide">Gift</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================= VIEW: INT'L KYC ========================= -->
+    <div id="kyc-view" class="hidden min-h-screen bg-gray-50 flex flex-col">
+        <header class="bg-white shadow-sm p-4">
+            <button onclick="showDashboard()" class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back
+            </button>
+        </header>
+        <div class="flex-grow flex items-center justify-center p-4 fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Update KYC</h2>
+                <p class="text-gray-500 mb-8">Required for International Payments</p>
+                <form id="kyc-form" class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">PAN Card Number</label>
+                            <input type="text" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-3 border" placeholder="ABCDE1234F" required>
+                        </div>
+                         <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Upload PAN Copy</label>
+                            <input type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Passport / Voter ID</label>
+                            <input type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Recent Photograph</label>
+                            <input type="file" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Permanent Address</label>
+                            <textarea class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 p-3 border" rows="3" placeholder="Full address as per documents" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors">Submit KYC Documents</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= VIEW: INT'L MENU ========================= -->
+    <div id="int-options-view" class="hidden min-h-screen bg-gray-50 flex flex-col">
+        <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+            <button onclick="showDashboard()" class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Dashboard
+            </button>
+            <span class="text-sm font-semibold text-green-600 bg-green-50 px-3 py-1 rounded-full border border-green-200">KYC Verified</span>
+        </header>
+        <div class="flex-grow flex items-center justify-center p-4 fade-in">
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl w-full">
+                <!-- Send Money -->
+                <button onclick="showIntSend()" class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all text-left group">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Send Money</h3>
+                    <p class="text-gray-500">Transfer funds internationally to any bank account.</p>
+                </button>
+                <!-- Receive Money -->
+                <button onclick="showIntReceive()" class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all text-left group">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Receive Money</h3>
+                    <p class="text-gray-500">Generate payment links for incoming international transfers.</p>
+                </button>
+                 <!-- History -->
+                <button onclick="showIntHistory()" class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-2 transition-all text-left group">
+                    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-6 text-gray-600 group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">History</h3>
+                    <p class="text-gray-500">View past transfers and download invoices.</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= VIEW: SEND MONEY ========================= -->
+    <div id="int-send-view" class="hidden min-h-screen bg-gray-50 flex flex-col">
+        <header class="bg-white shadow-sm p-4">
+            <button onclick="showIntMenu()" class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back
+            </button>
+        </header>
+        <div class="flex-grow flex items-center justify-center p-4 fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-8 max-w-2xl w-full">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Send Money</h2>
+                    <div class="text-right">
+                        <p class="text-xs text-gray-500">Real-time Rate</p>
+                        <p class="text-lg font-bold text-green-600">1 USD = 83.42 INR <span class="animate-pulse">●</span></p>
+                    </div>
+                </div>
+                <form class="space-y-6">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Recipient Country</label>
+                            <select class="w-full rounded-lg border-gray-300 shadow-sm p-3 border">
+                                <option>United States (USD)</option>
+                                <option>United Kingdom (GBP)</option>
+                                <option>Europe (EUR)</option>
+                                <option>Canada (CAD)</option>
+                            </select>
+                        </div>
+                         <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Amount to Send</label>
+                             <input type="number" class="w-full rounded-lg border-gray-300 shadow-sm p-3 border" placeholder="1000">
+                        </div>
+                    </div>
+                    <div class="space-y-4 border-t pt-4">
+                        <h4 class="font-semibold text-gray-900">Recipient Details</h4>
+                        <input type="text" class="w-full rounded-lg border-gray-300 shadow-sm p-3 border" placeholder="Account Holder Name">
+                        <input type="text" class="w-full rounded-lg border-gray-300 shadow-sm p-3 border" placeholder="Account Number / IBAN">
+                        <input type="text" class="w-full rounded-lg border-gray-300 shadow-sm p-3 border" placeholder="SWIFT / BIC Code">
+                        <input type="text" class="w-full rounded-lg border-gray-300 shadow-sm p-3 border" placeholder="Bank Name">
+                    </div>
+                     <div class="space-y-4 border-t pt-4">
+                        <h4 class="font-semibold text-gray-900">Payment Method</h4>
+                         <div class="flex gap-4">
+                             <label class="border p-4 rounded-lg cursor-pointer hover:border-blue-500 flex-1 text-center bg-gray-50">
+                                 <input type="radio" name="paymethod" class="mb-2">
+                                 <div class="font-bold">Bank Transfer</div>
+                             </label>
+                             <label class="border p-4 rounded-lg cursor-pointer hover:border-blue-500 flex-1 text-center bg-gray-50">
+                                 <input type="radio" name="paymethod" class="mb-2">
+                                 <div class="font-bold">Card</div>
+                             </label>
+                             <label class="border p-4 rounded-lg cursor-pointer hover:border-blue-500 flex-1 text-center bg-gray-50">
+                                 <input type="radio" name="paymethod" class="mb-2">
+                                 <div class="font-bold">UPI Wallet</div>
+                             </label>
+                         </div>
+                    </div>
+                    <button type="button" class="w-full bg-blue-600 text-white py-4 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg">Confirm Transfer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= VIEW: RECEIVE MONEY ========================= -->
+    <div id="int-receive-view" class="hidden min-h-screen bg-gray-50 flex flex-col">
+        <header class="bg-white shadow-sm p-4">
+            <button onclick="showIntMenu()" class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back
+            </button>
+        </header>
+        <div class="flex-grow flex items-center justify-center p-4 fade-in">
+             <div class="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center">
+                 <h2 class="text-2xl font-bold text-gray-900 mb-6">Receive Funds</h2>
+                 
+                 <div class="bg-gray-100 p-6 rounded-xl mb-6 border border-gray-200">
+                     <p class="text-sm text-gray-500 mb-2">Your Unique Payment Link</p>
+                     <p class="font-mono text-blue-600 font-bold break-all">pay.sohanind.com/u/user83921</p>
+                     <button class="mt-4 text-xs bg-white border px-3 py-1 rounded shadow-sm hover:bg-gray-50">Copy Link</button>
+                 </div>
+
+                 <div class="mb-6">
+                     <div class="w-48 h-48 bg-gray-900 mx-auto rounded-xl flex items-center justify-center text-white mb-4">
+                         <!-- Placeholder QR -->
+                         <svg class="w-24 h-24" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 1v1h1V5H5zm2 5a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H8a1 1 0 01-1-1v-3zm2 1v1h1v-1H9zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 1v1h1v-1H5zm8-9a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1V5zm2 1v1h1V5h-1zm-2 5a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-3zm2 1v1h1v-1h-1z" clip-rule="evenodd"/></svg>
+                     </div>
+                     <p class="text-sm text-gray-500">Scan to pay via International UPI</p>
+                 </div>
+
+                 <div class="text-left border-t pt-4">
+                     <h4 class="font-bold text-sm text-gray-900 mb-2">Supported Currencies</h4>
+                     <div class="flex gap-2 flex-wrap">
+                         <span class="bg-blue-50 text-blue-800 text-xs px-2 py-1 rounded">USD (1.5% Fee)</span>
+                         <span class="bg-blue-50 text-blue-800 text-xs px-2 py-1 rounded">EUR (1.2% Fee)</span>
+                         <span class="bg-blue-50 text-blue-800 text-xs px-2 py-1 rounded">GBP (1.5% Fee)</span>
+                     </div>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- ========================= VIEW: HISTORY ========================= -->
+    <div id="int-history-view" class="hidden min-h-screen bg-gray-50 flex flex-col">
+        <header class="bg-white shadow-sm p-4">
+             <button onclick="showIntMenu()" class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg> Back
+            </button>
+        </header>
+        <div class="flex-grow p-4 md:p-8 fade-in">
+             <div class="max-w-5xl mx-auto">
+                 <h2 class="text-2xl font-bold text-gray-900 mb-6">Transaction History</h2>
+                 <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-200">
+                     <table class="min-w-full divide-y divide-gray-200">
+                         <thead class="bg-gray-50">
+                             <tr>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Recipient</th>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                 <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice</th>
+                             </tr>
+                         </thead>
+                         <tbody class="bg-white divide-y divide-gray-200">
+                             <tr>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Oct 24, 2024</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">University of Toronto</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$12,000 USD</td>
+                                 <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 cursor-pointer hover:underline">Download</td>
+                             </tr>
+                             <tr>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Oct 10, 2024</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">John Smith (Remittance)</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">$500 USD</td>
+                                 <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Completed</span></td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 cursor-pointer hover:underline">Download</td>
+                             </tr>
+                              <tr>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Sep 28, 2024</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Apollo Hospital</td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">€2,400 EUR</td>
+                                 <td class="px-6 py-4 whitespace-nowrap"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Processing</span></td>
+                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">Pending</td>
+                             </tr>
+                         </tbody>
+                     </table>
+                 </div>
+             </div>
+        </div>
+    </div>
+
+
+    <!-- Registration/Sign In Modal (Preserved) -->
+    <div id="registration-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" id="modal-panel">
+                    <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="flex justify-between items-start mb-5">
+                            <div>
+                                <h3 class="text-xl font-bold leading-6 text-gray-900 uppercase">SOHAN INDUSTRIES PAYMENTS</h3>
+                                <p class="text-sm text-gray-500 mt-1">Next Gen National & International Payments</p>
+                            </div>
+                            <button type="button" class="text-gray-400 hover:text-gray-500 focus:outline-none transition-colors" id="close-modal-btn">
+                                <span class="sr-only">Close</span>
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                            </button>
+                        </div>
+                        <div class="mb-6 bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <p class="text-sm text-blue-900 mb-2 leading-relaxed">Experience secure national and international payments. Proudly developed by <strong>SOHAN INDUSTRIES</strong>.</p>
+                            <p class="text-xs text-blue-700 italic border-t border-blue-200 pt-2 mt-2">Note: This is an under production app and soon it will be available for all customers.</p>
+                        </div>
+                        <h4 class="text-sm font-semibold text-gray-900 mb-3 border-b pb-2" id="form-header-text">Register Interest</h4>
+                        <form id="registration-form" class="space-y-4">
+                            <div><label class="block text-sm font-medium leading-6 text-gray-900">Full Name</label><input type="text" id="full-name" required class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm" placeholder="John Doe"></div>
+                            <div><label class="block text-sm font-medium leading-6 text-gray-900">Email Address</label><input type="email" id="email" required class="block w-full rounded-md border-0 py-2.5 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm" placeholder="john@example.com"></div>
+                            <div><label class="block text-sm font-medium leading-6 text-gray-900">Mobile Number</label><div class="flex"><select class="rounded-l-md border-0 bg-gray-50 py-2.5 px-3 ring-1 ring-inset ring-gray-300"><option>US +1</option><option>IN +91</option></select><input type="tel" id="mobile" required class="block w-full rounded-r-md border-0 py-2.5 px-3 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-blue-600 sm:text-sm" placeholder="(555) 987-6543"></div></div>
+                            <div class="pt-2"><button type="submit" class="flex w-full justify-center rounded-lg bg-blue-600 px-3 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition-all" id="register-submit-btn">Register Now</button></div>
+                        </form>
+                        <div class="mt-4 text-center"><button id="toggle-auth-mode" class="text-sm text-blue-600 hover:text-blue-500 font-medium">Already have an account? Sign In</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Learn More Modal (Preserved) -->
+    <div id="learn-more-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="learn-more-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity opacity-0" id="learn-more-backdrop"></div>
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-2xl opacity-0 scale-95" id="learn-more-panel">
+                     <div class="bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                        <div class="flex justify-between items-center mb-5 border-b pb-4"><h3 class="text-2xl font-bold leading-6 text-gray-900">About Sohan Industries</h3><button type="button" class="text-gray-400 hover:text-gray-500" id="close-learn-more-btn"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button></div>
+                        <div class="prose prose-blue text-gray-500"><p class="mb-4">At <strong>Sohan Industries</strong>, we are dedicated to revolutionizing the way the world moves money.</p><p class="mb-4">Our platform scales with you.</p><h4 class="text-lg font-semibold text-gray-900 mb-2">Our Mission</h4><p class="mb-4">To empower businesses by removing financial borders.</p><div class="bg-blue-50 border-l-4 border-blue-600 p-4 mt-6"><p class="text-sm text-blue-800">This application is currently under active production. We are working hard to bring these features to all our customers very soon.</p></div></div>
+                        <div class="mt-8 text-right"><button type="button" class="inline-flex justify-center rounded-md bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-900 hover:bg-blue-200" id="close-learn-more-action">Got it</button></div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // View Elements
+        const views = {
+            landing: document.getElementById('landing-view'),
+            dashboard: document.getElementById('dashboard-view'),
+            kyc: document.getElementById('kyc-view'),
+            intOptions: document.getElementById('int-options-view'),
+            intSend: document.getElementById('int-send-view'),
+            intReceive: document.getElementById('int-receive-view'),
+            intHistory: document.getElementById('int-history-view')
+        };
+
+        // Navigation Helpers
+        function hideAllViews() {
+            Object.values(views).forEach(el => el.classList.add('hidden'));
+        }
+
+        function showView(viewName) {
+            hideAllViews();
+            views[viewName].classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // Exposed functions for HTML onclick attributes
+        window.showDashboard = () => showView('dashboard');
+        window.showLanding = () => showView('landing');
+        window.logout = () => showView('landing');
+        window.showIntMenu = () => showView('intOptions');
+        window.showIntSend = () => showView('intSend');
+        window.showIntReceive = () => showView('intReceive');
+        window.showIntHistory = () => showView('intHistory');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- MENU & MODAL LOGIC (Existing + Updates) ---
+            const modal = document.getElementById('registration-modal');
+            const modalBackdrop = document.getElementById('modal-backdrop');
+            const modalPanel = document.getElementById('modal-panel');
+            const form = document.getElementById('registration-form');
+            
+            // Registration Form Submit -> Login Flow
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = document.getElementById('register-submit-btn');
+                const nameInput = document.getElementById('full-name').value;
+                const originalText = btn.innerText;
+
+                // Loading
+                btn.disabled = true;
+                btn.innerHTML = 'Processing...';
+
+                setTimeout(() => {
+                    // Update Dashboard User Data
+                    const dashboardUsername = document.getElementById('dashboard-username');
+                    const userAvatar = document.getElementById('user-avatar');
+                    if (dashboardUsername && nameInput) {
+                        dashboardUsername.textContent = nameInput;
+                        userAvatar.textContent = nameInput.charAt(0).toUpperCase();
+                    }
+
+                    // Success Feedback
+                    btn.innerHTML = 'Success!';
+                    btn.classList.add('bg-green-600');
+                    
+                    setTimeout(() => {
+                        // Close Modal
+                        modalBackdrop.classList.remove('opacity-100');
+                        modalBackdrop.classList.add('opacity-0');
+                        modalPanel.classList.remove('opacity-100', 'translate-y-0');
+                        modalPanel.classList.add('opacity-0', 'translate-y-4');
+                        setTimeout(() => {
+                            modal.classList.add('hidden');
+                            form.reset();
+                            btn.disabled = false;
+                            btn.innerText = originalText;
+                            btn.classList.remove('bg-green-600');
+                            
+                            // *** CRITICAL CHANGE: SWITCH TO DASHBOARD VIEW ***
+                            showView('dashboard');
+                            
+                        }, 300);
+                    }, 500);
+                }, 1000);
+            });
+
+            // --- INT'L FLOW LOGIC ---
+            // Trigger KYC from any International Option
+            document.querySelectorAll('.js-int-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    showView('kyc');
+                });
+            });
+
+            // KYC Submit -> Options Menu
+            const kycForm = document.getElementById('kyc-form');
+            if (kycForm) {
+                kycForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // In a real app, upload/validate here
+                    showView('intOptions');
+                });
+            }
+
+            // --- STANDARD MODAL/MENU HANDLERS (Preserved) ---
+            const registerBtns = document.querySelectorAll('.js-register-trigger');
+            const signinBtns = document.querySelectorAll('.js-signin-trigger');
+            const contactBtns = document.querySelectorAll('.js-contact-trigger');
+            const learnMoreBtns = document.querySelectorAll('.js-learn-more-trigger');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const toggleAuthBtn = document.getElementById('toggle-auth-mode');
+            const formHeaderText = document.getElementById('form-header-text');
+            const formSubmitBtn = document.getElementById('register-submit-btn');
+            
+            let isSignInMode = false;
+            function setMode(signIn) {
+                isSignInMode = signIn;
+                if(isSignInMode) {
+                    formHeaderText.textContent = 'Welcome Back';
+                    formSubmitBtn.textContent = 'Sign In';
+                    toggleAuthBtn.textContent = "Don't have an account? Register";
+                } else {
+                    formHeaderText.textContent = 'Register Interest';
+                    formSubmitBtn.textContent = 'Register Now';
+                    toggleAuthBtn.textContent = "Already have an account? Sign In";
+                }
+            }
+            
+            function openModal(signIn = false) {
+                setMode(signIn);
+                modal.classList.remove('hidden');
+                void modal.offsetWidth;
+                modalBackdrop.classList.remove('opacity-0');
+                modalBackdrop.classList.add('opacity-100');
+                modalPanel.classList.remove('opacity-0', 'translate-y-4', 'scale-95');
+                modalPanel.classList.add('opacity-100', 'translate-y-0', 'scale-100');
+            }
+
+            registerBtns.forEach(b => b.addEventListener('click', () => openModal(false)));
+            contactBtns.forEach(b => b.addEventListener('click', () => openModal(false)));
+            signinBtns.forEach(b => b.addEventListener('click', () => openModal(true)));
+            
+            toggleAuthBtn.addEventListener('click', (e) => { e.preventDefault(); setMode(!isSignInMode); });
+            closeBtn.addEventListener('click', () => {
+                modalBackdrop.classList.add('opacity-0');
+                modalPanel.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            });
+
+            // Learn More Logic
+            const lmModal = document.getElementById('learn-more-modal');
+            const lmBack = document.getElementById('learn-more-backdrop');
+            const lmPanel = document.getElementById('learn-more-panel');
+            const closeLm = () => {
+                lmBack.classList.add('opacity-0');
+                lmPanel.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => lmModal.classList.add('hidden'), 300);
+            };
+            learnMoreBtns.forEach(b => b.addEventListener('click', () => {
+                lmModal.classList.remove('hidden');
+                void lmModal.offsetWidth;
+                lmBack.classList.remove('opacity-0');
+                lmBack.classList.add('opacity-100');
+                lmPanel.classList.remove('opacity-0', 'scale-95');
+                lmPanel.classList.add('opacity-100', 'scale-100');
+            }));
+            document.getElementById('close-learn-more-btn').addEventListener('click', closeLm);
+            document.getElementById('close-learn-more-action').addEventListener('click', closeLm);
+
+            // Mobile Menu
+            const mmBtn = document.getElementById('mobile-menu-btn');
+            const mmMenu = document.getElementById('mobile-menu');
+            mmBtn.addEventListener('click', () => {
+                mmMenu.classList.toggle('hidden');
+                document.getElementById('menu-icon').classList.toggle('hidden');
+                document.getElementById('close-icon').classList.toggle('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
